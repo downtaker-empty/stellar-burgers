@@ -83,6 +83,9 @@ export const userSlice = createSlice({
     authChecked: (state) => {
       state.isAuthChecked = true;
     },
+    clearUserError: (state) => {
+      state.error = null;
+    },
   },
   selectors: {
     selectUser: (state) => state.user,
@@ -164,7 +167,7 @@ export const userSlice = createSlice({
   },
 });
 
-export const { authChecked } = userSlice.actions;
+export const { authChecked, clearUserError } = userSlice.actions;
 
 export const { selectUser, selectIsAuthChecked, selectUserLoading, selectUserError } =
   userSlice.selectors;

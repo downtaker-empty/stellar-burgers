@@ -9,8 +9,7 @@ export const ProfileMenu = (): React.JSX.Element => {
   const dispatch = useDispatch();
 
   const handleLogout = (): void => {
-    // TODO: Разлогинить пользователя
-    dispatch(logoutUser());
+    void dispatch(logoutUser());
   };
 
   return <ProfileMenuUI handleLogout={handleLogout} pathname={pathname} />;

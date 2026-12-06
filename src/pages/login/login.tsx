@@ -1,8 +1,12 @@
 import { LoginUI } from '@ui-pages';
-import { type SyntheticEvent, useState } from 'react';
+import { type SyntheticEvent, useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-import { loginUser, selectUserError } from '../../services/slices/userSlice';
+import {
+  loginUser,
+  selectUserError,
+  clearUserError,
+} from '../../services/slices/userSlice';
 import { useDispatch, useSelector } from '../../services/store';
 
 import type { Location } from 'react-router-dom';
@@ -23,10 +27,14 @@ export const Login = (): React.JSX.Element => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
+  useEffect(() => {
+    dispatch(clearUserError());
+  }, [dispatch]);
+
   const handleSubmit = (e: SyntheticEvent): void => {
     e.preventDefault();
 
-    dispatch(loginUser({ email, password }))
+    void dispatch(loginUser({ email, password }))
       .unwrap()
       .then(() => {
         return navigate(locationState?.from ?? '/', {

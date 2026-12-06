@@ -56,7 +56,6 @@ export default defineConfig(
     },
     rules: {
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
-      '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/consistent-type-imports': [
         'error',
         {

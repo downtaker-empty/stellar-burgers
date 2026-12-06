@@ -15,13 +15,12 @@ import type { TOrder } from '@utils-types';
 export const ProfileOrders = (): React.JSX.Element => {
   const dispatch = useDispatch();
 
-  /** TODO: взять переменную из стора */
   const orders: TOrder[] = useSelector(selectOrders);
   const isLoading = useSelector(selectOrdersLoading);
   const error = useSelector(selectOrderError);
 
   useEffect(() => {
-    dispatch(getOrders());
+    void dispatch(getOrders());
   }, [dispatch]);
 
   if (isLoading) {

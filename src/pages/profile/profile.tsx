@@ -7,7 +7,6 @@ import { useDispatch, useSelector } from '../../services/store';
 export const Profile = (): React.JSX.Element => {
   const dispatch = useDispatch();
 
-  /** TODO: Взять переменную из стора */
   const user = useSelector(selectUser);
 
   const [formValue, setFormValue] = useState({

@@ -22,7 +22,6 @@ export const BurgerConstructor = (): React.JSX.Element | null => {
   const user = useSelector(selectUser);
   const navigate = useNavigate();
 
-  /** TODO: Взять переменные constructorItems, orderRequest и orderModalData из стора */
   const constructorItems: TConstructorState = useSelector(selectConstructorItems);
   const orderRequest = useSelector(selectOrderRequest);
   const orderModalData: TOrder | null = useSelector(selectOrderModalData);
@@ -31,24 +30,25 @@ export const BurgerConstructor = (): React.JSX.Element | null => {
     if (!constructorItems.bun || orderRequest) return;
 
     if (!user) {
-      navigate('/login');
+      void navigate('/login');
       return;
     }
 
-    // TODO: Оформить заказ
     const ingredients = [
       constructorItems.bun._id,
       ...constructorItems.ingredients.map((item) => item._id),
       constructorItems.bun._id,
     ];
 
-    dispatch(createOrder(ingredients));
+    void dispatch(createOrder(ingredients)).then((result) => {
+      if (createOrder.fulfilled.match(result)) {
+        dispatch(clearConstructor());
+      }
+    });
   };
 
   const closeOrderModal = (): void => {
-    // TODO: Закрыть модальное окно и сбросить заказ
     dispatch(clearOrder());
-    dispatch(clearConstructor());
   };
 
   const price = useMemo(

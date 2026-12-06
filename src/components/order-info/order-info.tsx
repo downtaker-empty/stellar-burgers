@@ -12,13 +12,12 @@ export const OrderInfo = (): React.JSX.Element => {
   const dispatch = useDispatch();
   const { number } = useParams<{ number: string }>();
 
-  /** TODO: взять переменные orderData и ingredients из стора */
   const orderData = useSelector(selectOrderData);
   const ingredients: TIngredient[] = useSelector(selectIngredients);
 
   useEffect(() => {
     if (number) {
-      dispatch(getOrderByNumber(Number(number)));
+      void dispatch(getOrderByNumber(Number(number)));
     }
   }, [dispatch, number]);
 

@@ -7,7 +7,6 @@ import { useSelector } from '../../services/store';
 export const IngredientDetails = (): React.JSX.Element => {
   const { id } = useParams<{ id: string }>();
 
-  // TODO: Взять переменную из стора
   const ingredientData = useSelector(selectIngredients).find(
     (ingredient) => ingredient._id === id
   );

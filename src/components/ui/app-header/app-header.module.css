@@ -10,13 +10,6 @@
   margin: 0 auto;
 }
 
-.menu a {
-  display: flex;
-  align-items: center;
-  color: inherit;
-  text-decoration: none;
-}
-
 .menu_part_left {
   display: flex;
   flex-basis: 35%;
