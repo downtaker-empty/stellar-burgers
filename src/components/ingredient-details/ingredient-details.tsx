@@ -1,8 +1,15 @@
 import { Preloader, IngredientDetailsUI } from '@ui';
+import { useParams } from 'react-router-dom';
+
+import { selectIngredients } from '../../services/slices/ingredientsSlice';
+import { useSelector } from '../../services/store';
 
 export const IngredientDetails = (): React.JSX.Element => {
-  // TODO: Взять переменную из стора
-  const ingredientData = null;
+  const { id } = useParams<{ id: string }>();
+
+  const ingredientData = useSelector(selectIngredients).find(
+    (ingredient) => ingredient._id === id
+  );
 
   if (!ingredientData) {
     return <Preloader />;
