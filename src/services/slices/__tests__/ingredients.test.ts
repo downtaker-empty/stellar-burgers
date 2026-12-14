@@ -39,13 +39,17 @@ describe('Тест начального состояния', () => {
 describe('Тесты асинхронных экшенов', () => {
   test('Начало загрузки ингредиентов', () => {
     const newState = ingredientsReducer(
-      initialState,
+      {
+        ...initialState,
+        error: { message: 'Старая ошибка' },
+      },
       fetchIngredients.pending('requestId')
     );
 
     expect(newState).toEqual({
       ...initialState,
       isLoading: true,
+      error: null,
     });
   });
 
@@ -63,6 +67,7 @@ describe('Тесты асинхронных экшенов', () => {
     expect(newState).toEqual({
       ...initialState,
       ingredients: mockIngredients,
+      isLoading: false,
     });
   });
 
@@ -81,9 +86,14 @@ describe('Тесты асинхронных экшенов', () => {
 
     expect(newState).toEqual({
       ...initialState,
+      isLoading: false,
       error: action.error,
     });
 
-    expect(newState.error?.message).toBe('Ошибка загрузки ингредиентов');
+    expect(newState.error).toEqual(
+      expect.objectContaining({
+        message: 'Ошибка загрузки ингредиентов',
+      })
+    );
   });
 });
