@@ -4,17 +4,17 @@ const bunName = 'Краторная булка N-200i';
 const ingredientName = 'Филе Люминесцентного тетраодонтимформа';
 
 test.beforeEach(async ({ page }) => {
-  await page.routeFromHAR('tests/fixtures/ingredients.har', {
+  await page.routeFromHAR('tests/hars/ingredients.har', {
     url: 'https://burger.education-services.ru/api/**',
     notFound: 'abort'
   });
 
-  await page.routeFromHAR('tests/fixtures/user.har', {
+  await page.routeFromHAR('tests/hars/user.har', {
     url: '**/api/auth/user',
     notFound: 'abort'
   });
 
-  await page.routeFromHAR('tests/fixtures/order.har', {
+  await page.routeFromHAR('tests/hars/order.har', {
     url: '**/api/orders',
     notFound: 'abort'
   });
