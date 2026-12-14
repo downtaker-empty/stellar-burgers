@@ -35,11 +35,19 @@ test.describe('Тестирование конструктора бургера'
         hasText: bunName
       })
     ).toBeVisible();
+
+    await expect(
+      page.getByTestId('ingredient-main').filter({
+        hasText: ingredientName
+      })
+    ).toBeVisible();
   });
 
   test('Добавление булки в конструктор', async ({ page }) => {
+    const constructor = page.getByTestId('burger-constructor');
+
     await expect(
-      page.getByText('Выберите булки', { exact: true })
+      constructor.getByText('Выберите булки', { exact: true })
     ).toHaveCount(2);
 
     await page
@@ -49,21 +57,23 @@ test.describe('Тестирование конструктора бургера'
       .click();
 
     await expect(
-      page.getByText(`${bunName} (верх)`, { exact: true })
+      constructor.getByText(`${bunName} (верх)`, { exact: true })
     ).toBeVisible();
 
     await expect(
-      page.getByText(`${bunName} (низ)`, { exact: true })
+      constructor.getByText(`${bunName} (низ)`, { exact: true })
     ).toBeVisible();
 
     await expect(
-      page.getByText('Выберите булки', { exact: true })
+      constructor.getByText('Выберите булки', { exact: true })
     ).toHaveCount(0);
   });
 
   test('Добавление начинки в конструктор', async ({ page }) => {
+    const constructor = page.getByTestId('burger-constructor');
+
     await expect(
-      page.getByText('Выберите начинку', { exact: true })
+      constructor.getByText('Выберите начинку', { exact: true })
     ).toBeVisible();
 
     await page
@@ -73,13 +83,11 @@ test.describe('Тестирование конструктора бургера'
       .click();
 
     await expect(
-      page.getByText('Выберите начинку', { exact: true })
+      constructor.getByText('Выберите начинку', { exact: true })
     ).toHaveCount(0);
 
     await expect(
-      page
-        .locator('section[class*="burger_constructor"]')
-        .getByText(ingredientName, { exact: true })
+      constructor.getByText(ingredientName, { exact: true })
     ).toBeVisible();
   });
 });
@@ -118,9 +126,7 @@ test.describe('Тестирование модального окна ингре
   test('Закрытие модального окна по крестику', async ({ page }) => {
     await page.getByTestId('modal-close').click();
 
-    await expect(
-      page.getByTestId('modal')
-    ).toHaveCount(0);
+    await expect(page.getByTestId('modal')).toHaveCount(0);
 
     await expect(page).toHaveURL('/');
   });
@@ -130,9 +136,7 @@ test.describe('Тестирование модального окна ингре
       position: { x: 10, y: 10 }
     });
 
-    await expect(
-      page.getByTestId('modal')
-    ).toHaveCount(0);
+    await expect(page.getByTestId('modal')).toHaveCount(0);
 
     await expect(page).toHaveURL('/');
   });
@@ -164,6 +168,8 @@ test.describe('Тестирование оформления заказа', () =
   });
 
   test('Создание заказа', async ({ page }) => {
+    const constructor = page.getByTestId('burger-constructor');
+
     await expect(
       page.getByText('Тестовый пользователь', { exact: true })
     ).toBeVisible();
@@ -193,11 +199,11 @@ test.describe('Тестирование оформления заказа', () =
     ).toBeVisible();
 
     await expect(
-      page.getByText('Выберите булки', { exact: true })
+      constructor.getByText('Выберите булки', { exact: true })
     ).toHaveCount(2);
 
     await expect(
-      page.getByText('Выберите начинку', { exact: true })
+      constructor.getByText('Выберите начинку', { exact: true })
     ).toBeVisible();
 
     await page.getByTestId('modal-close').click();
